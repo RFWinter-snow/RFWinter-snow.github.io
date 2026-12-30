@@ -57,56 +57,56 @@
         },
         {
             nombre: "After Effects",
-            icono: "Imagenes/imagenes/after.png",
+            icono: "imagenes/imagenes/after.png",
             descripcion: "Edición de video, composición y motion graphics.",
             trabajos: [
-                { titulo: "Motion Graphics 01", src: "Imagenes/imagenes/after.png" }
+                { titulo: "Motion Graphics 01", src: "imagenes/imagenes/after.png" }
             ]
         },
         {
             nombre: "Adobe Audition",
-            icono: "Imagenes/imagenes/audition.png",
+            icono: "imagenes/imagenes/audition.png",
             descripcion: "Edición, limpieza y mezcla de audio.",
             trabajos: [
-                { titulo: "Proyecto de Audio 01", src: "Imagenes/imagenes/audition.png" }
+                { titulo: "Proyecto de Audio 01", src: "imagenes/imagenes/audition.png" }
             ]
         },
         {
             nombre: "Blender",
-            icono: "Imagenes/imagenes/blender.png",
+            icono: "imagenes/imagenes/blender.png",
             descripcion: "Modelado 3D, iluminación y entornos atmosféricos.",
             trabajos: [
-                { titulo: "Render 3D 01 - Sherarooms", src: "Imagenes/video/sherarooms.mp4" },
-                { titulo: "Render 3D 02 - Backroom", src: "Imagenes/video/backroom.mp4" }
+                { titulo: "Render 3D 01 - Sherarooms", src: "imagenes/video/sherarooms.mp4" },
+                { titulo: "Render 3D 02 - Backroom", src: "imagenes/video/backroom.mp4" }
             ]
         },
         {
             nombre: "Adobe Illustrator",
-            icono: "Imagenes/imagenes/ilustrator.png",
+            icono: "imagenes/imagenes/ilustrator.png",
             descripcion: "Ilustración vectorial e identidad visual.",
             trabajos: [
-                { titulo: "Vector Illustrator 01", src: "Imagenes/imagenes/ilustrator.png" }
+                { titulo: "Vector Illustrator 01", src: "imagenes/imagenes/ilustrator.png" }
             ]
         },
         {
             nombre: "Relleno",
-            icono: "Imagenes/imagenes/Barrera.png",
+            icono: "imagenes/imagenes/Barrera.png",
             descripcion: "Relleno.",
             trabajos: [
-                { titulo: "Muestra 01", src: "Imagenes/imagenes/Barrera.png" }
+                { titulo: "Muestra 01", src: "imagenes/imagenes/Barrera.png" }
             ]
         },
         {
             nombre: "CLAUDE",
-            icono: "Imagenes/GIFS/claude.gif",
+            icono: "imagenes/gifs/claude.gif",
             descripcion: "DESARROLLO DE SOFTWARE",
             esClaude: true,
-            gifMuerte: "Imagenes/GIFS/muerto.gif",
-            sonidoMuerte: "Imagenes/sonidos/muerte.wav",
+            gifMuerte: "imagenes/gifs/muerto.gif",
+            sonidoMuerte: "imagenes/sonidos/muerte.wav",
             urlDestino: "ingenieria-de-software.html",
             duracionMs: 1200,
             trabajos: [
-                { titulo: "Muestra 01", src: "Imagenes/GIFS/claude.gif" }
+                { titulo: "Muestra 01", src: "imagenes/gifs/claude.gif" }
             ]
         }
     ];
@@ -114,7 +114,7 @@
     // Posición 26 tercera fila
     aplicaciones[26] = {
         nombre: "Ire",
-        icono: "Imagenes/GIFS/Ire.gif",
+        icono: "imagenes/gifs/Ire.gif",
         descripcion: "???",
         esIre: true
     };

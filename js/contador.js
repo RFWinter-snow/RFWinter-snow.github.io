@@ -1,10 +1,10 @@
 (() => {
     // CONFIGURACIÓN 
     const FECHA_OBJETIVO = new Date("2027-12-28T00:10:12-05:00");
-    const RUTA_IMAGEN_BOTON = "Imagenes/imagenes/boton.png";
-    const RUTA_SONIDO_CLICK = "Imagenes/sonidos/click.mp3";
-    const RUTA_SONIDO_TICK = "Imagenes/sonidos/tick.mp3";
-    const RUTA_SONIDO_FINAL = "Imagenes/sonidos/final.mp3";
+    const RUTA_IMAGEN_BOTON = "imagenes/imagenes/boton.png";
+    const RUTA_SONIDO_CLICK = "imagenes/sonidos/click.mp3";
+    const RUTA_SONIDO_TICK = "imagenes/sonidos/tick.mp3";
+    const RUTA_SONIDO_FINAL = "imagenes/sonidos/final.mp3";
     const DURACION_HUNDIR_MS = 160;
     const VOLUMEN_TICK = 0.75;
     const INICIO_SEG = 0;
