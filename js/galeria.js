@@ -30,9 +30,9 @@
             icono: "imagenes/imagenes/clipstudio.png",
             descripcion: "Ilustración digital, dibujo y animación cuadro a cuadro.",
             trabajos: [
-                { titulo: "Ilustración CSP 01", src: "imagenes/imagenes/CSP1.png" },
-                { titulo: "Ilustración CSP 02", src: "imagenes/imagenes/CSP2.png" },
-                { titulo: "Ilustración CSP 03", src: "imagenes/imagenes/CSP3.png" }
+                { titulo: "Ilustración csp 01", src: "imagenes/imagenes/csp1.png" },
+                { titulo: "Ilustración csp 02", src: "imagenes/imagenes/csp2.png" },
+                { titulo: "Ilustración csp 03", src: "imagenes/imagenes/csp3.png" }
             ]
         },
         {
@@ -52,7 +52,7 @@
             trabajos: [
                 { titulo: "Edición Lightroom 01", src: "imagenes/imagenes/ligthroom1.png" },
                 { titulo: "Edición Lightroom 02", src: "imagenes/imagenes/lightroom2.png" },
-                { titulo: "Edición Lightroom 03", src: "imageness/imagenes/lightroom3.png" }
+                { titulo: "Edición Lightroom 03", src: "imagenes/imagenes/lightroom3.png" }
             ]
         },
         {
@@ -90,10 +90,10 @@
         },
         {
             nombre: "Relleno",
-            icono: "imagenes/imagenes/Barrera.png",
+            icono: "imagenes/imagenes/barrera.png",
             descripcion: "Relleno.",
             trabajos: [
-                { titulo: "Muestra 01", src: "imagenes/imagenes/Barrera.png" }
+                { titulo: "Muestra 01", src: "imagenes/imagenes/barrera.png" }
             ]
         },
         {
@@ -111,10 +111,9 @@
         }
     ];
 
-    // Posición 26 tercera fila
     aplicaciones[26] = {
         nombre: "Ire",
-        icono: "imagenes/gifs/Ire.gif",
+        icono: "imagenes/gifs/ire.gif",
         descripcion: "???",
         esIre: true
     };
@@ -221,7 +220,6 @@
 
         if (tooltip) tooltip.style.display = "none";
 
-        //Pantalla negra
         const pantallaMuerte = document.createElement("div");
         pantallaMuerte.id = "telon-muerte-claude";
         Object.assign(pantallaMuerte.style, {
@@ -235,7 +233,6 @@
             pointerEvents: "all"
         });
 
-        //GIF de muerte en el centro
         if (app.gifMuerte) {
             const imgMuerte = document.createElement("img");
             imgMuerte.src = `${app.gifMuerte}?t=${Date.now()}`;
@@ -251,13 +248,11 @@
 
         document.body.appendChild(pantallaMuerte);
 
-        //Sonido de muerte al instante
         if (app.sonidoMuerte) {
             const audio = new Audio(app.sonidoMuerte);
             audio.volume = 0.8;
             audio.play().catch(() => { });
         }
-
 
         setTimeout(() => {
             window.location.href = app.urlDestino;
