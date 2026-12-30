@@ -52,7 +52,7 @@
             trabajos: [
                 { titulo: "Edición Lightroom 01", src: "imagenes/imagenes/ligthroom1.png" },
                 { titulo: "Edición Lightroom 02", src: "imagenes/imagenes/lightroom2.png" },
-                { titulo: "Edición Lightroom 03", src: "imageness/imagenes/lightroom3.png" }
+                { titulo: "Edición Lightroom 03", src: "imagenes/imagenes/lightroom3.png" }
             ]
         },
         {
