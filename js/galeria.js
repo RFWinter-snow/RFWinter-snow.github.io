@@ -93,7 +93,7 @@
             icono: "imagenes/imagenes/Barrera.png",
             descripcion: "Relleno.",
             trabajos: [
-                { titulo: "Muestra 01", src: "imagenes/imagenes/Barrera.png" }
+                { titulo: "Muestra 01", src: "imagenes/imagenes/barrera.png" }
             ]
         },
         {
