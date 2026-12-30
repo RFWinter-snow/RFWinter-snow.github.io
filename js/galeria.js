@@ -52,7 +52,7 @@
             trabajos: [
                 { titulo: "Edición Lightroom 01", src: "imagenes/imagenes/ligthroom1.png" },
                 { titulo: "Edición Lightroom 02", src: "imagenes/imagenes/lightroom2.png" },
-                { titulo: "Edición Lightroom 03", src: "imagenes/imagenes/lightroom3.png" }
+                { titulo: "Edición Lightroom 03", src: "imageness/imagenes/lightroom3.png" }
             ]
         },
         {
@@ -93,9 +93,9 @@
             icono: "imagenes/imagenes/barrera.png",
             descripcion: "Relleno.",
             trabajos: [
-                { titulo: "Muestra 01", src: "imagenes/imagenes/barrera.png" }
+                { titulo: "Muestra 01", src: "imagenes/imagenes/Barrera.png" }
             ]
-        },
+        }, ,
         {
             nombre: "CLAUDE",
             icono: "imagenes/gifs/claude.gif",
@@ -111,13 +111,13 @@
         }
     ];
 
+    // Posición 26 tercera fila
     aplicaciones[26] = {
         nombre: "Ire",
         icono: "imagenes/gifs/ire.gif",
         descripcion: "???",
         esIre: true
     };
-
     const totalCasillas = 27;
     const contenedorSlots = document.getElementById("inventario-slots");
     const tooltip = document.getElementById("mc-tooltip");
@@ -220,6 +220,7 @@
 
         if (tooltip) tooltip.style.display = "none";
 
+        //Pantalla negra
         const pantallaMuerte = document.createElement("div");
         pantallaMuerte.id = "telon-muerte-claude";
         Object.assign(pantallaMuerte.style, {
@@ -233,6 +234,7 @@
             pointerEvents: "all"
         });
 
+        //GIF de muerte en el centro
         if (app.gifMuerte) {
             const imgMuerte = document.createElement("img");
             imgMuerte.src = `${app.gifMuerte}?t=${Date.now()}`;
@@ -248,11 +250,13 @@
 
         document.body.appendChild(pantallaMuerte);
 
+        //Sonido de muerte al instante
         if (app.sonidoMuerte) {
             const audio = new Audio(app.sonidoMuerte);
             audio.volume = 0.8;
             audio.play().catch(() => { });
         }
+
 
         setTimeout(() => {
             window.location.href = app.urlDestino;
