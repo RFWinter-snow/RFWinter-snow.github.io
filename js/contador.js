@@ -1,5 +1,5 @@
 (() => {
-    // CONFIGURACIÓN 
+    // CONFIGURACIÓN
     const FECHA_OBJETIVO = new Date("2027-12-28T00:10:12-05:00");
     const RUTA_IMAGEN_BOTON = "imagenes/imagenes/boton.png";
     const RUTA_IMAGEN_INTRO = "imagenes/imagenes/muerto.png";
@@ -74,8 +74,11 @@
 
         let animacionIniciada = false;
         let timeoutEspera = setTimeout(() => {
-            if (!animacionIniciada) mostrarBotonInicio();
-        }, 3500);
+            if (!animacionIniciada) {
+                console.warn("La imagen de intro tardó demasiado en cargar:", RUTA_IMAGEN_INTRO);
+                mostrarBotonInicio();
+            }
+        }, 8000);
 
         function iniciarSecuencia() {
             if (animacionIniciada || botonMostrado) return;
@@ -100,6 +103,7 @@
 
         imgIntro.addEventListener("load", iniciarSecuencia, { once: true });
         imgIntro.addEventListener("error", () => {
+            console.error("No se pudo cargar la imagen de intro (404 o ruta mal):", RUTA_IMAGEN_INTRO);
             clearTimeout(timeoutEspera);
             mostrarBotonInicio();
         }, { once: true });
@@ -240,7 +244,7 @@
         actual.volume = VOLUMEN_TICK;
 
         if (INICIO_SEG > 0 || actual.currentTime > 0) {
-            try { actual.currentTime = INICIO_SEG; } catch { }
+            try { actual.currentTime = INICIO_SEG; } catch (e) { }
         }
 
         actual.play().catch(() => {
@@ -281,7 +285,7 @@
 
         pistasTick.forEach((audio) => {
             audio.pause();
-            try { audio.currentTime = 0; } catch { }
+            try { audio.currentTime = 0; } catch (e) { }
         });
     }
 
@@ -313,6 +317,7 @@
             reproducirFinalRespaldo();
         }
     }
+
     function sumarMesesSeguro(base, cantidad) {
         const diaOriginal = base.getDate();
         const copia = new Date(base.getTime());
@@ -431,7 +436,7 @@
             audio.play().then(() => {
                 if (!pistaEnUso[idx]) {
                     audio.pause();
-                    try { audio.currentTime = 0; } catch { }
+                    try { audio.currentTime = 0; } catch (e) { }
                     audio.muted = false;
                 }
             }).catch(() => {
