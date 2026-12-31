@@ -221,6 +221,7 @@ body {
         animation: none;
     }
 }
+
 .pantalla-intro {
     position: fixed;
     inset: 0;
@@ -230,6 +231,10 @@ body {
     justify-content: center;
     padding: 1rem;
     z-index: 20;
+}
+
+.pantalla-intro.oculto {
+    display: none;
 }
 
 .img-intro {
