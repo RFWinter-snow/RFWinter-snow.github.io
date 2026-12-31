@@ -2,6 +2,10 @@
     // CONFIGURACIÓN 
     const FECHA_OBJETIVO = new Date("2027-12-28T00:10:12-05:00");
     const RUTA_IMAGEN_BOTON = "imagenes/imagenes/boton.png";
+    const RUTA_IMAGEN_INTRO = "imagenes/imagenes/muerto.png";
+    const INTRO_APARECER_MS = 5000;
+    const INTRO_PAUSA_MS = 0;
+    const INTRO_DESAPARECER_MS = 5000;
     const RUTA_SONIDO_CLICK = "imagenes/sonidos/click.mp3";
     const RUTA_SONIDO_TICK = "imagenes/sonidos/tick.mp3";
     const RUTA_SONIDO_FINAL = "imagenes/sonidos/final.mp3";
@@ -12,6 +16,8 @@
     const INTERVALO_FIJO_SEG = 0;
 
     const pantallaBoton = document.getElementById("pantalla-boton");
+    const pantallaIntro = document.getElementById("pantalla-intro");
+    const imgIntro = document.getElementById("img-intro");
     const btnMc = document.getElementById("btn-mc");
     const pantallaContador = document.getElementById("pantalla-contador");
     const tablero = document.querySelector(".tablero-tiempo");
@@ -49,6 +55,62 @@
         console.error("Faltan estos IDs/clases en el HTML:", faltantes);
         return;
     }
+
+    let botonMostrado = false;
+
+    function mostrarBotonInicio() {
+        if (botonMostrado) return;
+        botonMostrado = true;
+        if (pantallaIntro) pantallaIntro.classList.add("oculto");
+        pantallaBoton.classList.remove("oculto");
+        pantallaBoton.classList.add("aparecer-boton");
+    }
+
+    function reproducirIntro() {
+        if (!pantallaIntro || !imgIntro || !RUTA_IMAGEN_INTRO) {
+            mostrarBotonInicio();
+            return;
+        }
+
+        let animacionIniciada = false;
+        let timeoutEspera = setTimeout(() => {
+            if (!animacionIniciada) mostrarBotonInicio();
+        }, 3500);
+
+        function iniciarSecuencia() {
+            if (animacionIniciada || botonMostrado) return;
+            animacionIniciada = true;
+            clearTimeout(timeoutEspera);
+
+            imgIntro.style.opacity = "0";
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    imgIntro.style.transition = `opacity ${INTRO_APARECER_MS}ms ease-in-out`;
+                    imgIntro.style.opacity = "1";
+
+                    setTimeout(() => {
+                        imgIntro.style.transition = `opacity ${INTRO_DESAPARECER_MS}ms ease-in-out`;
+                        imgIntro.style.opacity = "0";
+
+                        setTimeout(mostrarBotonInicio, INTRO_DESAPARECER_MS);
+                    }, INTRO_APARECER_MS + INTRO_PAUSA_MS);
+                });
+            });
+        }
+
+        imgIntro.addEventListener("load", iniciarSecuencia, { once: true });
+        imgIntro.addEventListener("error", () => {
+            clearTimeout(timeoutEspera);
+            mostrarBotonInicio();
+        }, { once: true });
+        imgIntro.src = RUTA_IMAGEN_INTRO;
+
+        if (imgIntro.complete && imgIntro.naturalWidth > 0) {
+            iniciarSecuencia();
+        }
+    }
+
+    reproducirIntro();
 
     function activarRespaldoBoton() {
         btnMc.innerHTML = "";
@@ -377,6 +439,11 @@
             });
         });
 
+        btnMc.classList.add("hundir");
+        btnMc.addEventListener("animationend", mostrarContador, { once: true });
+        setTimeout(mostrarContador, DURACION_HUNDIR_MS + 30);
+    });
+})();
         btnMc.classList.add("hundir");
         btnMc.addEventListener("animationend", mostrarContador, { once: true });
         setTimeout(mostrarContador, DURACION_HUNDIR_MS + 30);
