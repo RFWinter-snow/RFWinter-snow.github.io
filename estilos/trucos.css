@@ -221,3 +221,85 @@ body {
         animation: none;
     }
 }
+.pantalla-intro {
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 20;
+}
+
+.img-intro {
+    display: block;
+    max-width: min(92vw, 720px);
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    will-change: opacity;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.pantalla-boton.aparecer-boton {
+    animation: aparecer-boton 0.6s ease-out both;
+}
+
+@keyframes aparecer-boton {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .btn-mc img {
+        width: clamp(160px, 50vw, 240px);
+    }
+
+    .tablero-tiempo {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem 0.75rem;
+    }
+
+    .tablero-tiempo .unidad:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .unidad-numero {
+        font-size: clamp(2.1rem, 8.5vw, 3.4rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .contador-etiqueta {
+        font-size: 0.95rem;
+        letter-spacing: 0.12em;
+    }
+
+    .tablero-tiempo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 0.6rem;
+    }
+
+    .tablero-tiempo .unidad:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .unidad-numero {
+        font-size: clamp(1.9rem, 9.5vw, 2.8rem);
+    }
+}
