@@ -444,8 +444,3 @@
         setTimeout(mostrarContador, DURACION_HUNDIR_MS + 30);
     });
 })();
-        btnMc.classList.add("hundir");
-        btnMc.addEventListener("animationend", mostrarContador, { once: true });
-        setTimeout(mostrarContador, DURACION_HUNDIR_MS + 30);
-    });
-})();
